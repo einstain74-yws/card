@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>메모리 카드</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app arcade">
+      <div class="arcade__glow" aria-hidden="true"></div>
+      <header class="header">
+        <p class="header__tag">arcade &middot; memory</p>
+        <h1 class="title">메모리 카드</h1>
+        <p class="subtitle">같은 숫자 둘 — 짝이면 잭팟! 두 장씩 뒤집어 맞춰 보세요</p>
+      </header>
+
+      <div class="toolbar hud">
+        <div class="stat">
+          <span class="stat__label">뒤집기</span>
+          <span class="stat__value" id="flips">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">쌍 시도</span>
+          <span class="stat__value" id="moves">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">맞춘 쌍</span>
+          <span class="stat__value" id="pairs">0 / 8</span>
+        </div>
+        <label class="name-field">
+          <span class="name-field__label">닉네임 (기록)</span>
+          <input
+            type="text"
+            id="player-name"
+            class="name-field__input"
+            maxlength="32"
+            placeholder="선택"
+            autocomplete="nickname"
+            aria-label="기록에 남길 닉네임, 선택"
+          />
+        </label>
+        <button type="button" class="btn btn--primary" id="new-game" aria-label="새 게임">
+          새 게임
+        </button>
+      </div>
+
+      <div class="board-wrap">
+        <p class="board-wrap__label" aria-hidden="true">play field</p>
+        <div
+          class="board"
+          id="board"
+          role="grid"
+          aria-label="카드 16장"
+          aria-live="polite"
+        ></div>
+      </div>
+
+      <section class="leaderboard" aria-labelledby="leaderboard-heading">
+        <div class="leaderboard__head">
+          <h2 class="leaderboard__title" id="leaderboard-heading">리더보드</h2>
+          <p class="leaderboard__rule">
+            8쌍 클리어 기록 · 순위: 쌍 시도 ↓ · 동점 시 뒤집기 ↓ · 클리어 시간 ↓
+          </p>
+          <button
+            type="button"
+            class="btn btn--ghost"
+            id="leaderboard-refresh"
+            aria-label="리더보드 새로고침"
+          >
+            새로고침
+          </button>
+        </div>
+        <div class="leaderboard__state" id="leaderboard-loading" hidden>불러오는 중…</div>
+        <p class="leaderboard__state leaderboard__state--err" id="leaderboard-err" hidden></p>
+        <p class="leaderboard__state" id="leaderboard-empty" hidden>아직 기록이 없습니다. 완성하면 여기에 올라가요!</p>
+        <ol class="leaderboard__list" id="leaderboard-body" aria-live="polite"></ol>
+      </section>
+
+      <div class="win" id="win" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="win-title">
+        <div class="win__inner" role="document">
+          <p class="win__tag" id="win-tag" aria-hidden="true">all clear</p>
+          <p class="win__title" id="win-title">완성!</p>
+          <p class="win__text" id="win-text"></p>
+          <p class="win__save" id="win-save" hidden aria-live="polite"></p>
+          <button type="button" class="btn btn--primary" id="win-close">다시 하기</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
