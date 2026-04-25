@@ -2,14 +2,26 @@
 
 8쌍 카드 맞추기 게임. 웹(Vite)과 데스크톱(Tauri)을 지원하며, 점수는 Supabase에 저장됩니다.
 
+## Supabase(점수·리더보드)
+
+1. [Supabase](https://supabase.com) 프로젝트를 준비하고, `public.memory_card_scores` 테이블이 있어야 합니다.
+2. 프로젝트 루트에 `.env` 파일을 만들고 [`.env.example`](.env.example)을 참고해 다음만 채웁니다.
+   - `VITE_SUPABASE_URL` — Project URL  
+   - `VITE_SUPABASE_ANON_KEY` — **anon public** 키 (Settings → API)  
+3. **`.env`는 Git에 커밋하지 마세요.** (`.gitignore`에 포함)  
+4. Vercel 배포 시: Project → **Environment Variables**에 위 두 변수를 같은 이름으로 넣고 다시 배포하세요.  
+5. `service_role` 키는 **절대** 프론트/`.env`에 넣지 마세요.
+
 ## 로컬 실행
 
 ```bash
 npm install
+# .env 에 VITE_SUPABASE_* 설정 후
 npm run dev
 ```
 
-브라우저: <http://localhost:1420> (Vite 기본)
+브라우저: <http://localhost:1420> (Vite 기본)  
+(환경 변수가 없으면 게임은 되지만 **점수 저장·리더보드**는 비활성됩니다.)
 
 데스크톱: Rust/C++ 도구체인 설치 후 `npm run tauri:dev` ([Tauri 사전 요구](https://v2.tauri.app/start/prerequisites/))
 
@@ -37,10 +49,7 @@ git push -u origin main
    `cursor_1` 같은 **상위 폴더 전체**를 푸시한 경우, Vercel에서 **Root Directory**를 `card`로 지정하세요.
 3. 프레임워크는 **Vite**로 잡힌다고 가정해도, 이 저장소는 기본 `npm run build`가 Tauri이므로 아래는 자동이거나 수동으로 맞춥니다.  
    이 레포 루트에 [`vercel.json`](vercel.json)이 있으면 **Build Command** = `npm run build:web`, **Output** = `dist`가 사용됩니다.
-4. (선택) [Project Settings](https://vercel.com/docs/projects/environment-variables) → **Environment Variables**에 Supabase를 덮어쓸 때:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`  
-   (코드에 기본 프로젝트 URL/anon 키가 있어 **없어도** 동작합니다. 본인 프로젝트로 바꿀 때만 넣으면 됩니다.)
+4. [Environment Variables](https://vercel.com/docs/projects/environment-variables)에 `VITE_SUPABASE_URL`·`VITE_SUPABASE_ANON_KEY`를 **반드시** 등록합니다. (이 저장소에는 키를 넣지 않으므로, 없으면 프로덕션에서 Supabase가 연결되지 않습니다.)
 5. **Deploy** 누르면 빌드 후 URL이 발급됩니다.
 
 ### 수동으로 빌드 설정이 필요할 때
@@ -51,5 +60,5 @@ git push -u origin main
 
 ## 주의
 
-- **`.env`는 Git에 올리지 마세요** (이미 `.gitignore`에 포함). Supabase 키는 Vercel 대시보드에만 넣는 것이 안전합니다.
+- **`.env` / `.env.*`** 는 Git에 올리지 마세요 (`.env.example`만 공개). Supabase **anon** 키는 클라이언트에 쓰는 용도이며, `service_role` 키는 백엔드 전용입니다.
 - **웹**은 Vercel, **PC 앱**은 `npm run tauri:build`로 로컬/CI에서 `exe`/`msi`를 만듭니다. Vercel은 Tauri 데스크톱 빌드용이 아닙니다.

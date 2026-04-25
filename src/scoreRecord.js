@@ -18,7 +18,7 @@ export const SCORES_TABLE = "memory_card_scores";
  * @returns {Promise<{ error: Error | null }>}
  */
 export async function submitGameScore(p) {
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseConfigured() || !supabase) {
     return { error: new Error("Supabase URL/키가 없습니다.") };
   }
   const { error } = await supabase.from(SCORES_TABLE).insert({
