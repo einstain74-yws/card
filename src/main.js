@@ -344,6 +344,9 @@ function showWin() {
 }
 
 function hideWin() {
+  if (winEl.contains(document.activeElement)) {
+    newGameBtn?.focus({ preventScroll: true });
+  }
   winEl.classList.remove("is-visible");
   winEl.setAttribute("aria-hidden", "true");
 }

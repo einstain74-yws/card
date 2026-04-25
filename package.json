@@ -4,9 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "generate:supabase": "node scripts/generate-supabase-config.mjs",
+    "predev": "npm run generate:supabase",
     "dev": "vite",
+    "prebuild:web": "npm run generate:supabase",
     "build:web": "vite build",
     "vercel-build": "npm run build:web",
+    "postinstall": "node scripts/generate-supabase-config.mjs",
     "build": "tauri build",
     "tauri": "tauri",
     "tauri:dev": "tauri dev"

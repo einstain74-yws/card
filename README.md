@@ -9,8 +9,10 @@
    - `VITE_SUPABASE_URL` — Project URL  
    - `VITE_SUPABASE_ANON_KEY` — **anon public** 키 (Settings → API)  
 3. **`.env`는 Git에 커밋하지 마세요.** (`.gitignore`에 포함)  
-4. Vercel 배포 시: Project → **Environment Variables**에 위 두 변수를 같은 이름으로 넣고 다시 배포하세요.  
-5. `service_role` 키는 **절대** 프론트/`.env`에 넣지 마세요.
+4. `npm run dev` 또는 `npm run build:web` 직전에 `scripts/generate-supabase-config.mjs`가 실행되어 **`src/supabase-config.js`가 자동 생성**됩니다(로컬 `.env` / CI·Vercel의 `VITE_*` 을 읽음). 이 파일에는 익명 키가 들어갈 수 있으므로 **`.gitignore`에 포함**되어 있으며 저장소에 올리지 않습니다.  
+5. 수동 갱신: `npm run generate:supabase`  
+6. Vercel 배포 시: Project → **Environment Variables**에 위 두 변수를 같은 이름으로 넣고 다시 배포하세요(빌드 시 위 스크립트가 env를 읽어 동일한 파일을 생성).  
+7. `service_role` 키는 **절대** 프론트/`.env`에 넣지 마세요.
 
 ## 로컬 실행
 

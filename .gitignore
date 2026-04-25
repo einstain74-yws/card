@@ -15,6 +15,9 @@ dist
 dist-ssr
 *.local
 
+# Supabase: scripts/generate-supabase-config.mjs 가 생성 (키가 들어갈 수 있음)
+src/supabase-config.js
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
